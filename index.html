@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Hook Generator — Pursue The Process</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --surface2: #242424;
+      --border: #2e2e2e;
+      --accent: #fe2c55;
+      --accent-dim: rgba(254, 44, 85, 0.12);
+      --accent-glow: rgba(254, 44, 85, 0.25);
+      --text: #f0f0f0;
+      --text-muted: #888;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 80px;
+    }
+
+    /* ── Branding ── */
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .ptp-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ptp-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .ptp-name {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.1;
+    }
+
+    .ptp-name .pursue {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .ptp-name .the-process {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .header-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .tool-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+
+    /* ── Card / Form ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    input::placeholder, textarea::placeholder { color: #444; }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    select option { background: #1a1a1a; }
+
+    /* ── Slider ── */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slider-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 28px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      outline: none;
+      padding: 0;
+      border: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 8px var(--accent-glow);
+      transition: transform 0.15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border: none;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: #555;
+    }
+
+    /* ── API key row ── */
+    .api-key-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .api-key-row input { flex: 1; }
+
+    .toggle-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0 14px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .toggle-btn:hover { color: var(--text); }
+
+    /* ── Generate button ── */
+    .generate-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      margin-top: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .generate-btn:hover:not(:disabled) { opacity: 0.88; }
+    .generate-btn:active:not(:disabled) { transform: scale(0.99); }
+    .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Results ── */
+    .results {
+      width: 100%;
+      max-width: 620px;
+      margin-top: 24px;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .results-header h2 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .copy-all-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .copy-all-btn:hover {
+      color: var(--text);
+      border-color: #555;
+    }
+
+    .hook-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ── Hook item — entire card is clickable ── */
+    .hook-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+      position: relative;
+      user-select: none;
+    }
+
+    .hook-item:hover {
+      border-color: #444;
+      background: #1e1e1e;
+    }
+
+    .hook-item.copied {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .hook-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border-radius: 6px;
+      min-width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background 0.18s;
+    }
+
+    .hook-item.copied .hook-num {
+      background: rgba(254, 44, 85, 0.28);
+    }
+
+    .hook-text {
+      flex: 1;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text);
+      pointer-events: none;
+    }
+
+    .hook-copy-indicator {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      color: var(--text-muted);
+      transition: color 0.18s, opacity 0.18s;
+      opacity: 0.45;
+    }
+
+    .hook-item:hover .hook-copy-indicator { opacity: 1; color: var(--text); }
+    .hook-item.copied .hook-copy-indicator { opacity: 1; color: var(--accent); }
+
+    /* ── Error ── */
+    .error-box {
+      background: rgba(255, 80, 80, 0.08);
+      border: 1px solid rgba(255, 80, 80, 0.25);
+      border-radius: 8px;
+      color: #ff8080;
+      font-size: 0.88rem;
+      padding: 14px 16px;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2a2a2a;
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── Skeletons ── */
+    .skeleton {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .skeleton-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--surface2);
+      animation: pulse 1.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .skeleton-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: 4px;
+      background: var(--surface2);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .skeleton-line:last-child { width: 60%; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-lockup">
+      <div class="ptp-logo">
+        <div class="ptp-icon">🔥</div>
+        <div class="ptp-name">
+          <span class="pursue">Pursue</span>
+          <span class="the-process">The Process</span>
+        </div>
+      </div>
+      <div class="header-divider"></div>
+      <h1 class="tool-title">TikTok Hook Generator</h1>
+    </div>
+    <p>Generate scroll-stopping hooks for your product in seconds</p>
+  </header>
+
+  <div class="card">
+    <div class="form-group">
+      <label>Anthropic API Key</label>
+      <div class="api-key-row">
+        <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off" />
+        <button class="toggle-btn" onclick="toggleKey()">Show</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Product Name</label>
+      <input type="text" id="productName" placeholder="e.g. AquaGlow Vitamin C Serum" maxlength="120" />
+    </div>
+
+    <div class="form-group">
+      <label>Product Description</label>
+      <textarea id="productDesc" placeholder="e.g. A lightweight vitamin C serum that brightens skin, fades dark spots, and boosts collagen production in 4 weeks." maxlength="600"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Hook Type</label>
+      <select id="hookType">
+        <option value="mixed">Mixed (all styles)</option>
+        <option value="Curiosity">Curiosity</option>
+        <option value="FOMO">FOMO</option>
+        <option value="Transformation">Transformation</option>
+        <option value="Controversy">Controversy</option>
+        <option value="Question">Question</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Number of Hooks — <span id="sliderLabel" style="color:var(--accent)">10</span></label>
+      <div class="slider-row">
+        <span style="font-size:0.75rem;color:#555">5</span>
+        <input type="range" id="hookCount" min="5" max="20" value="10" oninput="updateSlider(this.value)" />
+        <span style="font-size:0.75rem;color:#555">20</span>
+      </div>
+    </div>
+
+    <button class="generate-btn" id="generateBtn" onclick="generate()">
+      Generate 10 Hooks
+    </button>
+
+    <div id="errorBox" class="error-box" style="display:none;"></div>
+  </div>
+
+  <div class="results" id="results" style="display:none;">
+    <div class="results-header">
+      <h2 id="resultsTitle">Generated Hooks</h2>
+      <button class="copy-all-btn" onclick="copyAll()">Copy All</button>
+    </div>
+    <div class="hook-list" id="hookList"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function toggleKey() {
+      const input = document.getElementById('apiKey');
+      const btn = event.target;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function updateSlider(val) {
+      document.getElementById('sliderLabel').textContent = val;
+      document.getElementById('generateBtn').textContent = `Generate ${val} Hooks`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast('Copied!'));
+    }
+
+    function copyHookItem(el, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        el.classList.add('copied');
+        setTimeout(() => el.classList.remove('copied'), 1200);
+        showToast('Copied!');
+      });
+    }
+
+    function copyAll() {
+      const items = document.querySelectorAll('.hook-text');
+      const text = Array.from(items).map((el, i) => `${i + 1}. ${el.textContent}`).join('\n\n');
+      copyText(text);
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('errorBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function hideError() {
+      document.getElementById('errorBox').style.display = 'none';
+    }
+
+    function showSkeletons(count) {
+      const list = document.getElementById('hookList');
+      const results = document.getElementById('results');
+      results.style.display = 'block';
+      list.innerHTML = Array.from({ length: count }, () => `
+        <div class="skeleton">
+          <div class="skeleton-num"></div>
+          <div class="skeleton-lines">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHooks(hooks) {
+      const list = document.getElementById('hookList');
+      list.innerHTML = hooks.map((hook, i) => {
+        const escaped = escapeHtml(hook);
+        const jsonHook = JSON.stringify(hook);
+        return `
+          <div class="hook-item" onclick="copyHookItem(this, ${jsonHook})" title="Click to copy">
+            <div class="hook-num">${i + 1}</div>
+            <div class="hook-text">${escaped}</div>
+            <div class="hook-copy-indicator">
+              <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Toggle copy/check icon on .copied state using MutationObserver
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach(m => {
+        if (m.type === 'attributes' && m.attributeName === 'class') {
+          const el = m.target;
+          if (!el.classList.contains('hook-item')) return;
+          const copyIcon = el.querySelector('.icon-copy');
+          const checkIcon = el.querySelector('.icon-check');
+          if (!copyIcon || !checkIcon) return;
+          if (el.classList.contains('copied')) {
+            copyIcon.style.display = 'none';
+            checkIcon.style.display = 'block';
+          } else {
+            copyIcon.style.display = 'block';
+            checkIcon.style.display = 'none';
+          }
+        }
+      });
+    });
+
+    function parseHooks(text, maxCount) {
+      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+      const hooks = [];
+      for (const line of lines) {
+        const cleaned = line.replace(/^[\d]+[.)]\s*/, '').replace(/^[-•*]\s*/, '').trim();
+        if (cleaned.length > 10) hooks.push(cleaned);
+      }
+      return hooks.slice(0, maxCount);
+    }
+
+    async function generate() {
+      const apiKey = document.getElementById('apiKey').value.trim();
+      const productName = document.getElementById('productName').value.trim();
+      const productDesc = document.getElementById('productDesc').value.trim();
+      const hookType = document.getElementById('hookType').value;
+      const hookCount = parseInt(document.getElementById('hookCount').value, 10);
+      const btn = document.getElementById('generateBtn');
+
+      hideError();
+
+      if (!apiKey) { showError('Please enter your Anthropic API key.'); return; }
+      if (!productName) { showError('Please enter a product name.'); return; }
+      if (!productDesc) { showError('Please enter a product description.'); return; }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Generating…';
+      showSkeletons(hookCount);
+
+      const hookTypeInstruction = hookType === 'mixed'
+        ? 'Use varied styles: curiosity, FOMO, transformation, controversy, and question-based hooks.'
+        : `All ${hookCount} hooks must use the "${hookType}" format exclusively.`;
+
+      const hookTypeLabel = hookType === 'mixed' ? 'Mixed' : hookType;
+
+      try {
+        const prompt = `You are an expert TikTok content strategist. Generate exactly ${hookCount} high-converting TikTok hook scripts for the following product.
+
+Product Name: ${productName}
+Product Description: ${productDesc}
+
+Hook Style: ${hookTypeLabel}
+${hookTypeInstruction}
+
+Requirements for each hook:
+- 1–2 sentences max (under 25 words each)
+- Grabs attention in the first 2 seconds
+- No generic filler — every word earns its place
+- Do NOT include hashtags or emojis
+
+Return a numbered list of exactly ${hookCount} hooks, one per line. Nothing else.`;
+
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': apiKey,
+            'anthropic-version': '2023-06-01',
+            'anthropic-dangerous-direct-browser-access': 'true',
+          },
+          body: JSON.stringify({
+            model: 'claude-opus-4-6',
+            max_tokens: 2048,
+            messages: [{ role: 'user', content: prompt }],
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          const msg = data?.error?.message || `API error ${response.status}`;
+          throw new Error(msg);
+        }
+
+        const text = data.content?.[0]?.text || '';
+        const hooks = parseHooks(text, hookCount);
+
+        if (hooks.length < Math.min(5, hookCount)) {
+          throw new Error('Unexpected response format. Please try again.');
+        }
+
+        document.getElementById('resultsTitle').textContent =
+          `${hooks.length} ${hookTypeLabel} Hook${hooks.length !== 1 ? 's' : ''}`;
+
+        renderHooks(hooks);
+
+        // Attach MutationObserver to each hook item
+        document.querySelectorAll('.hook-item').forEach(el => {
+          observer.observe(el, { attributes: true });
+        });
+
+      } catch (err) {
+        document.getElementById('results').style.display = 'none';
+        showError(err.message || 'Something went wrong. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = `Generate ${hookCount} Hooks`;
+      }
+    }
+
+    document.getElementById('productName').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('productDesc').focus();
+    });
+  </script>
+</body>
+</html>
